@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empreendedores — Avivamento Bíblico IEAB</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/empreendedores.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="nav-brand">
+      <img class="logo" src="imagens/logo.png" alt="Logo IEAB">
+      <a class="TextoLogo" href="./index.html">Avivamento Bíblico · IEAB</a>
+    </div>
+    <ul class="nav-list" id="navList">
+      <li><a href="./index.html">Início</a></li>
+      <li><a href="./Maepe.html">Maepe</a></li>
+      <li><a href="./Engaja.html">Engaja</a></li>
+      <li><a href="./projeto.html">Projetos</a></li>
+      <li><a href="./repositorio.html">Conteúdo</a></li>
+      <li><a href="./Empreendedores.html" class="ativo">Empreendedores</a></li>
+    </ul>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">Comunidade · IEAB</p>
+  <h1>VITRINE<br><em>EMPREENDEDORA</em></h1>
+  <p class="hero-sub">Membros da nossa igreja que empreendem com fé e propósito. Apoie quem é da família.</p>
+  <div class="hero-btns">
+    <a href="#empreendedores" class="btn-dourado"><i class="fas fa-store"></i> Ver empreendedores</a>
+    <a href="#cadastro" class="btn-outline-dourado"><i class="fas fa-plus"></i> Divulgar meu negócio</a>
+  </div>
+  <div class="hero-linha-bot"></div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre-section reveal">
+  <div class="sobre-texto">
+    <span class="secao-tag">Por que isso importa</span>
+    <h2>FÉ &<br><span>EMPREENDEDORISMO</span></h2>
+    <p>A IEAB acredita que o trabalho honesto é uma forma de adoração. Por isso, criamos este espaço para que os membros da igreja possam divulgar seus negócios e serviços para toda a comunidade.</p>
+    <p>Ao contratar alguém daqui, você fortalece uma família da sua própria igreja e mantém o dinheiro circulando na comunidade de fé.</p>
+  </div>
+
+  <div class="sobre-valores">
+    <div class="valor-item">
+      <i class="fas fa-handshake"></i>
+      <div>
+        <h3>Confiança</h3>
+        <p>Empreendedores da sua própria comunidade de fé.</p>
+      </div>
+    </div>
+    <div class="valor-item">
+      <i class="fas fa-recycle"></i>
+      <div>
+        <h3>Economia circular</h3>
+        <p>O dinheiro fortalece famílias que você conhece.</p>
+      </div>
+    </div>
+    <div class="valor-item">
+      <i class="fas fa-heart"></i>
+      <div>
+        <h3>Propósito</h3>
+        <p>Trabalhar com integridade é uma expressão de fé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="linha-div"></div>
+
+<!-- GRADE -->
+<section class="empreend-section reveal" id="empreendedores">
+  <div class="empreend-header">
+    <div>
+      <span class="secao-tag">Comunidade</span>
+      <h2>NOSSOS<br>EMPREENDEDORES</h2>
+    </div>
+    <p style="max-width:320px; font-size:0.95rem; line-height:1.7;">Negócios de membros da IEAB. Clique para entrar em contato ou acessar as redes.</p>
+  </div>
+
+  <div class="empreend-grid">
+
+    <!-- CARD EXEMPLO — duplique e preencha para cada empreendedor -->
+    <div class="emp-card">
+      <div class="emp-foto">
+        <!-- <img src="../imagens/emp1.jpg" alt=""> -->
+        <i class="fas fa-store"></i>
+      </div>
+      <div class="emp-info">
+        <span class="emp-categoria">Alimentação</span>
+        <h3>Nome do Negócio</h3>
+        <p class="emp-nome">Por: Nome do Membro</p>
+        <p>Descrição breve do produto ou serviço oferecido. Uma ou duas frases.</p>
+        <div class="emp-links">
+          <a href="#" class="emp-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a href="#" class="emp-link"><i class="fab fa-instagram"></i> Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="emp-card">
+      <div class="emp-foto"><i class="fas fa-cut"></i></div>
+      <div class="emp-info">
+        <span class="emp-categoria">Beleza & Estética</span>
+        <h3>Nome do Negócio</h3>
+        <p class="emp-nome">Por: Nome do Membro</p>
+        <p>Descrição breve do serviço. Atendimento personalizado com qualidade.</p>
+        <div class="emp-links">
+          <a href="#" class="emp-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a href="#" class="emp-link"><i class="fab fa-instagram"></i> Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="emp-card">
+      <div class="emp-foto"><i class="fas fa-wrench"></i></div>
+      <div class="emp-info">
+        <span class="emp-categoria">Serviços</span>
+        <h3>Nome do Negócio</h3>
+        <p class="emp-nome">Por: Nome do Membro</p>
+        <p>Manutenção residencial, elétrica, hidráulica ou reformas em geral.</p>
+        <div class="emp-links">
+          <a href="#" class="emp-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card "Anuncie aqui" -->
+    <a href="#cadastro" class="emp-card vazio">
+      <i class="fas fa-plus-circle"></i>
+      <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:2px; color:rgba(201,168,76,0.4);">Seu negócio aqui</h3>
+      <p>Clique para divulgar seu empreendimento para a comunidade da IEAB.</p>
+    </a>
+
+  </div>
+</section>
+
+<div class="linha-div"></div>
+
+<!-- CTA CADASTRO -->
+<section class="cta-section reveal" id="cadastro">
+  <span class="secao-tag">Participe</span>
+  <h2>DIVULGUE SEU<br><span>NEGÓCIO</span></h2>
+  <p>É membro da IEAB e tem um negócio ou presta serviços? Entre em contato com a liderança para aparecer nesta página gratuitamente.</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-dourado"><i class="fab fa-whatsapp"></i> Falar com a liderança</a>
+    <a href="#" class="btn-outline-dourado"><i class="fab fa-instagram"></i> Instagram da Igreja</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <h3>Avivamento Bíblico · IEAB</h3>
+      <p>Uma comunidade de fé desde 1946.<br>São Bernardo do Campo, SP.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="column">
+        <h4>Páginas</h4>
+        <a href="./index.html">Início</a>
+        <a href="./Engaja.html">Engaja</a>
+        <a href="./Maepe.html">Maepe</a>
+        <a href="./Projetos.html">Projetos</a>
+      </div>
+      <div class="column">
+        <h4>Conteúdo</h4>
+        <a href="./Conteudo.html#pregacoes">Pregações</a>
+        <a href="./Conteudo.html#ebd">EBD</a>
+        <a href="./Conteudo.html#curso">Curso Bíblico</a>
+      </div>
+      <div class="column">
+        <h4>Comunidade</h4>
+        <a href="./Empreendedores.html">Empreendedores</a>
+        <a href="./Projetos.html#familias">100 Famílias</a>
+        <a href="./Projetos.html#acordes">Primeiros Acordes</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Igreja Evangélica Avivamento Bíblico — IEAB</p>
+    <span>Avivamento Bíblico</span>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById('navList').classList.toggle('active'); }
+  document.querySelectorAll('.nav-list a').forEach(l => l.addEventListener('click', () => document.getElementById('navList').classList.remove('active')));
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

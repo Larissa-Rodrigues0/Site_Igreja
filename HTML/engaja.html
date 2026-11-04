@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engaja - Avivamento Bíblico</title>
+
+    <link rel="stylesheet" href="CSS/engaja.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  
+</head>
+
+<body>
+
+<!-- NAV -->
+<!-- ===== NAV ===== -->
+<header>
+  <nav>
+    <div class="nav-brand">
+      <img class="logo" src="imagens/logo.png" alt="Logo IEAB">
+      <a class="TextoLogo" href="./index.html">Avivamento Bíblico · IEAB</a>
+    </div>
+
+    <ul class="nav-list" id="navList">
+      <li><a href="./index.html">Início</a></li>
+      <li><a href="./Maepe.html">Maepe</a></li>
+      <li><a href="./Engaja.html" class="ativo">Engaja</a></li>
+      <li><a href="./projeto.html">Projetos</a></li>
+      <li><a href="./repositorio.html">Conteúdo</a></li>
+      <li><a href="./Empreendedores.html">Empreendedores</a></li>
+    </ul>
+
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-linha hero-linha-top"></div>
+
+    <p class="hero-tag">Ministério de Jovens &nbsp;·&nbsp; Avivamento Bíblico</p>
+    <h1>ENGAJA<span style="font-size:0.5em; letter-spacing:8px; color: antiquewhite;">JOVENS</span></h1>
+    <p class="hero-sub">Um espaço de encontro, crescimento e transformação. Aqui, jovens se reúnem para buscar a Deus juntos.</p>
+
+    <div class="hero-scroll">
+        <span>Rolar</span>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+
+    <div class="hero-linha hero-linha-bot"></div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre-engaja reveal">
+    <div class="sobre-numero">EJ</div>
+    <div class="sobre-content">
+        <span class="secao-tag">Quem somos</span>
+        <h2>O QUE É O<br>ENGAJA?</h2>
+        <p>O Engaja é o ministério de jovens da Igreja Avivamento Bíblico. Nos reunimos semanalmente em células para estudar a Palavra, orar juntos e crescer na fé — com a energia e a sede que só a juventude tem.</p>
+
+        <div class="sobre-versiculo">
+            <p>"Não deixeis de reunir-vos, como é costume de alguns; pelo contrário, exortai-vos uns aos outros."</p>
+            <span>Hebreus 10:25</span>
+        </div>
+    </div>
+
+    <div class="sobre-cards">
+        <div class="sobre-card">
+            <i class="fas fa-users"></i>
+            <h3>Células</h3>
+            <p>Encontros semanais em pequenos grupos para comunhão e estudo da Palavra.</p>
+        </div>
+        <div class="sobre-card">
+            <i class="fas fa-fire"></i>
+            <p>Momentos de adoração e louvor ao vivo com os jovens da igreja.</p>
+            <h3>Louvor</h3>
+        </div>
+        <div class="sobre-card">
+            <i class="fas fa-cross"></i>
+            <h3>Missões</h3>
+            <p>Ações de evangelismo e serviço à comunidade ao redor da igreja.</p>
+        </div>
+    </div>
+</section>
+
+<div class="linha-divisoria"></div>
+
+<!-- AGENDA -->
+<section class="agenda-section reveal">
+    <span class="secao-tag">Programação</span>
+    <h2>AGENDA DO ENGAJA</h2>
+
+    <div class="agenda-grid">
+        <div class="agenda-card">
+            <div class="agenda-dia">Sexta-feira</div>
+            <h3>Célula de Jovens</h3>
+            <p>Encontro semanal em células espalhadas pela cidade. Estudo bíblico, oração e comunhão.</p>
+            <div class="agenda-horario"><i class="fas fa-clock"></i> 19h30</div>
+        </div>
+        <div class="agenda-card">
+            <div class="agenda-dia">Domingo</div>
+            <h3>Culto Geral</h3>
+            <p>Os jovens se reúnem com toda a igreja no culto dominical. Louvor, pregação e comunhão.</p>
+            <div class="agenda-horario"><i class="fas fa-clock"></i> 10h00</div>
+        </div>
+        <div class="agenda-card">
+            <div class="agenda-dia">Mensal</div>
+            <h3>Encontro Especial</h3>
+            <p>Uma vez ao mês nos reunimos todos os jovens juntos para um culto especial do Engaja.</p>
+            <div class="agenda-horario"><i class="fas fa-calendar"></i> A definir</div>
+        </div>
+        <div class="agenda-card">
+            <div class="agenda-dia">Anual</div>
+            <h3>Retiro de Jovens</h3>
+            <p>Retiro anual com pregações, louvor, dinâmicas e momentos de avivamento espiritual.</p>
+            <div class="agenda-horario"><i class="fas fa-map-marker-alt"></i> A confirmar</div>
+        </div>
+    </div>
+</section>
+
+<div class="linha-divisoria"></div>
+
+<!-- LIDERANÇA -->
+<section class="lideranca-section reveal">
+    <span class="secao-tag">Equipe</span>
+    <h2>NOSSA LIDERANÇA</h2>
+
+    <div class="lideranca-grid">
+        <div class="lider-card">
+            <div class="lider-foto-placeholder"><i class="fas fa-user"></i></div>
+            <div class="lider-info">
+                <h3>Nome do Líder</h3>
+                <p>Líder Geral</p>
+            </div>
+        </div>
+        <div class="lider-card">
+            <div class="lider-foto-placeholder"><i class="fas fa-user"></i></div>
+            <div class="lider-info">
+                <h3>Nome do Líder</h3>
+                <p>Líder de Louvor</p>
+            </div>
+        </div>
+        <div class="lider-card">
+            <div class="lider-foto-placeholder"><i class="fas fa-user"></i></div>
+            <div class="lider-info">
+                <h3>Nome do Líder</h3>
+                <p>Líder de Células</p>
+            </div>
+        </div>
+        <div class="lider-card">
+            <div class="lider-foto-placeholder"><i class="fas fa-user"></i></div>
+            <div class="lider-info">
+                <h3>Nome do Líder</h3>
+                <p>Líder de Missões</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="linha-divisoria"></div>
+
+<!-- GALERIA -->
+<section class="galeria-section reveal">
+    <span class="secao-tag">Momentos</span>
+    <h2>GALERIA DE FOTOS</h2>
+
+    <div class="galeria-grid">
+        <div class="galeria-item galeria-item-grande">
+            <div class="galeria-item-placeholder">
+                <i class="fas fa-image"></i>
+                <span>Foto Principal</span>
+            </div>
+            <div class="galeria-overlay"></div>
+        </div>
+        <div class="galeria-item">
+            <div class="galeria-item-placeholder">
+                <i class="fas fa-image"></i>
+            </div>
+            <div class="galeria-overlay"></div>
+        </div>
+        <div class="galeria-item">
+            <div class="galeria-item-placeholder">
+                <i class="fas fa-image"></i>
+            </div>
+            <div class="galeria-overlay"></div>
+        </div>
+        <div class="galeria-item">
+            <div class="galeria-item-placeholder">
+                <i class="fas fa-image"></i>
+            </div>
+            <div class="galeria-overlay"></div>
+        </div>
+        <div class="galeria-item">
+            <div class="galeria-item-placeholder">
+                <i class="fas fa-image"></i>
+            </div>
+            <div class="galeria-overlay"></div>
+        </div>
+    </div>
+</section>
+
+<div class="linha-divisoria"></div>
+
+<!-- CONTATO -->
+<section class="contato-section reveal">
+    <div class="contato-texto">
+        <span class="secao-tag">Fale com a gente</span>
+        <h2>PARTICIPE DO<br>ENGAJA</h2>
+        <p>Quer fazer parte do ministério de jovens? Entre em contato com nossa liderança ou nos siga nas redes sociais para ficar por dentro de tudo.</p>
+
+        <div class="contato-links">
+            <a href="#" class="contato-link">
+                <i class="fab fa-instagram"></i>
+                <div class="contato-link-info">
+                    <strong>Instagram</strong>
+                    <span>@engaja.ieab</span>
+                </div>
+            </a>
+            <a href="#" class="contato-link">
+                <i class="fab fa-whatsapp"></i>
+                <div class="contato-link-info">
+                    <strong>WhatsApp</strong>
+                    <span>(XX) XXXXX-XXXX</span>
+                </div>
+            </a>
+            <a href="#" class="contato-link">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="contato-link-info">
+                    <strong>Endereço</strong>
+                    <span>Rua da Igreja, 123 — Cidade/SP</span>
+                </div>
+            </a>
+        </div>
+
+        <a href="#" class="contato-cta">
+            <i class="fab fa-whatsapp"></i>
+            Quero participar
+        </a>
+    </div>
+
+    <div class="contato-decorativo">
+        <div class="contato-anel contato-anel-1"></div>
+        <div class="contato-anel contato-anel-2"></div>
+        <div class="contato-anel contato-anel-3">
+            <i class="fas fa-fire-flame-curved"></i>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-left">
+            <h3>Avivamento Bíblico - IEAB</h3>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <div class="column">
+                <h4>Páginas</h4>
+                <a href="./index.html">Início</a>
+                <a href="./Engaja.html">Engaja</a>
+                <a href="./Maepe.html">Maepe</a>
+            </div>
+            <div class="column">
+                <h4>Ministérios</h4>
+                <a href="#">Primeiros Acordes</a>
+                <a href="#">Projeto 100 famílias</a>
+                <a href="#">Engaja Jovens</a>
+            </div>
+            <div class="column">
+                <h4>Contato</h4>
+                <a href="#">WhatsApp</a>
+                <a href="#">Instagram</a>
+                <a href="#">Localização</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.querySelector('.nav-list').classList.toggle('active');
+}
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.12 });
+
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
