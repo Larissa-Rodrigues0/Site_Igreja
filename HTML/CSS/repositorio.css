@@ -1,5 +1,4 @@
-
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
     --laranja:     #cc5c00;
@@ -168,3 +167,13 @@
     .TextoLogo { font-size: 0.85rem; letter-spacing: 2px; }
   }
   
+
+  /* Vídeos automáticos do YouTube */
+  .video-play { position: absolute; inset: 0; display: block; }
+  .video-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .video-play .play-btn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #fff; background: rgba(0,0,0,0.25); transition: background 0.3s ease; }
+  .video-play .play-btn i { filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6)); transition: transform 0.3s ease, color 0.3s ease; }
+  .video-card:hover .play-btn { background: rgba(0,0,0,0.1); }
+  .video-card:hover .play-btn i { transform: scale(1.12); color: var(--laranja2); }
+  .videos-status { grid-column: 1 / -1; text-align: center; color: rgba(255,255,255,0.45); font-size: 0.9rem; padding: 40px 0; }
+  .videos-status a { color: var(--laranja2); text-decoration: underline; }
