@@ -1,0 +1,151 @@
+/* =========================================================
+   MENU (NAVBAR) — estilo único para todas as páginas
+   Fundo escuro translúcido + filete laranja, combinando
+   com o resto do site. Carregado DEPOIS do CSS de cada página.
+   ========================================================= */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 64px;
+  background: rgba(17, 17, 17, 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid rgba(204, 92, 0, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* filete laranja que some nas pontas */
+nav::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #cc5c00 50%, transparent);
+  pointer-events: none;
+}
+
+.logo {
+  border: 1px solid rgba(204, 92, 0, 0.55);
+  box-shadow: 0 0 14px rgba(204, 92, 0, 0.25);
+}
+
+.TextoLogo { color: antiquewhite; }
+
+.nav-list { gap: 6px; }
+
+.nav-list li a {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: rgba(250, 235, 215, 0.82);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* some o sublinhado antigo; quem marca a página agora é o "chip" laranja */
+.nav-list li a::after { display: none; }
+
+.nav-list li a:hover {
+  opacity: 1;
+  color: #ff9a4d;
+  background: rgba(204, 92, 0, 0.12);
+}
+
+.nav-list li a.ativo {
+  opacity: 1;
+  color: #ff8a2a;
+  background: rgba(204, 92, 0, 0.16);
+  border-color: rgba(204, 92, 0, 0.45);
+}
+
+.menu-toggle { color: antiquewhite; }
+
+/* ---------- medidas e fontes fixas (iguais em TODAS as páginas) ---------- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.nav-brand { display: flex; align-items: center; gap: 12px; }
+
+.logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.TextoLogo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 17.6px;
+  letter-spacing: 4px;
+  text-transform: none;
+  margin: 0;
+}
+
+.nav-list { list-style: none; display: flex; }
+
+.nav-list li { letter-spacing: 3px; }
+
+.nav-list li a {
+  font-family: 'Lato', sans-serif;
+  font-size: 12.5px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.menu-toggle {
+  font-size: 26px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 768px) {
+  .nav-list {
+    top: 64px;
+    background: rgba(17, 17, 17, 0.97);
+    border-bottom: 1px solid rgba(204, 92, 0, 0.3);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+  }
+
+  .menu-toggle { display: flex; }
+
+  .nav-list li {
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .nav-list li a {
+    display: block;
+    padding: 16px;
+    border-radius: 0;
+    border: none;
+    border-left: 3px solid transparent;
+    background: none;
+  }
+
+  .nav-list li a.ativo {
+    background: rgba(204, 92, 0, 0.12);
+    border-left-color: #cc5c00;
+  }
+}
+
+@media (max-width: 480px) {
+  .TextoLogo { font-size: 13.6px; letter-spacing: 2px; }
+}

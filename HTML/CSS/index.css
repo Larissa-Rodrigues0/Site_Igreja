@@ -287,10 +287,11 @@
 
   .hero-linha-bot {
     position: absolute;
-    bottom: 0; left: 0;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
     width: 0; height: 2px;
-    background: linear-gradient(to right, var(--laranja), transparent);
-    animation: expandFull 1.4s ease forwards 0.5s;
+    background: linear-gradient(to right, transparent, var(--laranja), transparent);
+    animation: expandLinha 1.4s ease forwards 0.5s;
   }
 
   .hero-scroll {
@@ -376,7 +377,7 @@
     overflow: hidden;
   }
 
-  .tema-linha { width: 100%; height: 2px; background: linear-gradient(to right, #cc5c00, #111111, #cc5c00); }
+  .tema-linha { width: min(70%, 800px); height: 2px; background: linear-gradient(to right, transparent, #cc5c00, transparent); }
 
   .tema-section h2 {
     font-family: 'Bebas Neue', sans-serif;
@@ -384,74 +385,49 @@
     margin: 28px 0 12px;
     letter-spacing: 3px;
   }
-/*
+  /* Imagem do tema: tamanho contido + brilho atrás ao passar o mouse */
   .tema-img-container {
     position: relative;
-    width: 100%;
-    overflow: hidden;
+    width: min(88%, 1100px);
+    aspect-ratio: 2048 / 768;
+    margin: 48px auto 56px;
+    isolation: isolate;
   }
 
   .tema-img-container img {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    max-height: 520px;
+    height: 100%;
     object-fit: cover;
-    transition: opacity 0.5s ease;
+    border-radius: 18px;
   }
 
-  .tema-img-container img:hover { opacity: 0; }
+  /* cópia desfocada que "acende" atrás da foto no hover */
+  .img-blur {
+    z-index: 0;
+    filter: blur(40px) saturate(1.5);
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
 
-  */
-  .tema-img-container{
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-}
+  /* foto principal: escurecida, clareia no hover */
+  .img-nitida {
+    z-index: 1;
+    filter: brightness(0.6) saturate(0.85);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    transition: filter 0.6s ease, transform 0.6s ease;
+  }
 
-.tema-img-container img{
-    width:100%;
-    max-height: 520px;
-    display:block;
-}
+  .tema-img-container:hover .img-blur { opacity: 0.8; transform: scale(1.12); }
+  .tema-img-container:hover .img-nitida { filter: none; transform: scale(1.015); }
 
-.img-blur{
-    filter: blur(20000px);
-  
-}
-
-.img-nitida{
-    position:absolute;
-    inset:0;
-
-    -webkit-mask-image: radial-gradient(
-        ellipse at center,
-        black 45%,
-        transparent 85%
-    );
-
-    mask-image: radial-gradient(
-        ellipse at center,
-        black 45%,
-        transparent 85%
-    );
-
-    transition: mask-image .5s, -webkit-mask-image .5s;
-}
-
-.tema-img-container:hover .img-nitida{
-    -webkit-mask-image: radial-gradient(
-        ellipse at center,
-        black 100%,
-        black 100%
-    );
-
-    mask-image: radial-gradient(
-        ellipse at center,
-        black 100%,
-        black 100%
-    );
-
-    
-}
+  /* celular/tablet (sem mouse): já aparece clara, com brilho suave atrás */
+  @media (hover: none) {
+    .img-nitida { filter: none; }
+    .img-blur { opacity: 0.5; transform: scale(1.08); }
+  }
 
   .tema-sobre-titulo {
     font-family: 'Bebas Neue', sans-serif;
@@ -557,8 +533,8 @@
     height: 2px;
   }
 
-  .pastoral-linha-1 { top: 35%; width: 50%; right: 0; }
-  .pastoral-linha-2 { bottom: 0; width: 50%; left: 0; }
+  .pastoral-linha-1 { top: 35%; width: min(28%, 420px); right: 0; }
+  .pastoral-linha-2 { bottom: 0; width: min(28%, 420px); left: 0; }
 
   .pastoral-texto p { font-size: 1rem; line-height: 1.85; }
 
@@ -785,6 +761,11 @@
   @keyframes fadeIn {
     from { opacity: 0; }
     to   { opacity: 1; }
+  }
+
+  @keyframes expandLinha {
+    from { width: 0; }
+    to   { width: min(65%, 900px); }
   }
 
   @keyframes expandFull {
@@ -1073,4 +1054,116 @@
     .acesso-card { padding: 20px 16px; }
     .ao-vivo-cards { flex-direction: column; align-items: center; }
     .ao-vivo-card { max-width: 100%; width: 100%; }
+  }
+
+  /* =====================================================================
+     TELAS GRANDES (computador / tela cheia)
+     - conteúdo usa uma largura máxima centralizada (menos "espaço morto")
+     - topo com imagem de verdade
+     - textos e imagens um pouco maiores
+     Celular e tablet não são afetados (tudo abaixo só vale a partir de 1100px)
+     ===================================================================== */
+
+  .tema-texto { max-width: min(70%, 900px); }
+
+  .hero-visual { display: none; }
+
+  @media (min-width: 1100px) {
+    :root { --conteudo: 1320px; }
+
+    /* margem lateral = o que sobrar depois da largura máxima (mínimo 6%) */
+    .hero,
+    .sobre-section,
+    .info-section,
+    .pastoral-section,
+    .agenda-section,
+    .ao-vivo-section,
+    .acesso-section,
+    .contatos-section {
+      padding-left:  max(6%, calc((100% - var(--conteudo)) / 2));
+      padding-right: max(6%, calc((100% - var(--conteudo)) / 2));
+    }
+
+    .footer { padding-left: 24px; padding-right: 24px; }
+    .footer-container,
+    .footer-bottom { max-width: var(--conteudo); }
+
+    /* ---- HERO com imagem ---- */
+    .hero-deco { display: none; }
+
+    .hero-visual {
+      display: block;
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 58%;
+      z-index: 0;
+      background: url("../imagens/Banner para Telão - 2048x768.png") no-repeat 100% 55% / max(260%, 245vh) auto;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 45%),
+        linear-gradient(to bottom, #000 72%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent 0%, #000 45%),
+        linear-gradient(to bottom, #000 72%, transparent 100%);
+      mask-composite: intersect;
+      opacity: 0;
+      animation: fadeIn 1.6s ease forwards 0.6s;
+    }
+
+    .hero h1 { max-width: none; }
+    .hero-sub { max-width: 560px; }
+
+    /* ---- Seções de duas colunas: preenchem melhor a largura ---- */
+    .sobre-section,
+    .info-section,
+    .pastoral-section { gap: clamp(80px, 8vw, 140px); }
+
+    .contatos-section { gap: clamp(80px, 8vw, 140px); }
+
+    .sobre-img-wrap img,
+    .sobre-circulo { width: 460px; height: 460px; }
+    .sobre-texto { max-width: 640px; }
+
+    .pastoral-section img { width: 480px; height: 480px; }
+    .pastoral-texto { max-width: 640px; }
+
+    .info-coluna { max-width: 680px; }
+    .info-section h2 { max-width: 400px; }
+
+    .contatos-texto { max-width: 560px; }
+    .contatos-img { max-width: 560px; }
+
+    /* ---- Agenda: mostra 4 cartazes lado a lado ---- */
+    .carousel-container { width: min(1244px, 100%); }
+    .carousel img { width: 296px; min-width: 296px; height: 296px; }
+    .agenda-linha-topo, .agenda-linha-bot { width: min(65%, 900px); }
+
+    /* ---- Ao vivo e acesso rápido ---- */
+    .ao-vivo-cards { max-width: 1100px; }
+    .ao-vivo-card { max-width: 340px; padding: 26px; }
+    .ao-vivo-info p { font-size: 0.88rem; }
+
+    .acesso-grid { max-width: var(--conteudo); gap: 24px; }
+    .acesso-card { padding: 32px 26px; }
+    .acesso-card h3 { font-size: 1.4rem; }
+    .acesso-card p { font-size: 0.92rem; }
+
+    .linha-divisoria { width: min(65%, 1000px); }
+  }
+
+  /* Monitores grandes: tudo que usa rem cresce um pouco */
+  @media (min-width: 1600px) {
+    html { font-size: 112.5%; }
+    :root { --conteudo: 1480px; }
+
+    .hero h1 { font-size: clamp(110px, 9vw, 170px); }
+    .carousel-container { width: min(1380px, 100%); }
+    .carousel img { width: 330px; min-width: 330px; height: 330px; }
+  }
+
+  @media (min-width: 2200px) {
+    html { font-size: 125%; }
+    :root { --conteudo: 1700px; }
+    .carousel-container { width: min(1580px, 100%); }
+    .carousel img { width: 380px; min-width: 380px; height: 380px; }
   }

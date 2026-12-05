@@ -8,6 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="CSS/index.css">
 
+<link rel="stylesheet" href="CSS/nav.css">
 </head>
 
 <body>
@@ -36,10 +37,11 @@
 <!-- ===== HERO ===== -->
 <section class="hero">
   <div class="hero-bg"></div>
+  <div class="hero-visual"></div>
 
   <p class="hero-eyebrow">Igreja Evangélica &nbsp;·&nbsp; Desde 1946</p>
   <h1>AVIVAMENTO<br><em>BÍBLICO</em></h1>
-  <p class="hero-sub">Uma comunidade de fé fundada no Espírito Santo, no estudo da Bíblia e no amor ao próximo — há mais de 75 anos em São Bernardo do Campo.</p>
+  <p class="hero-sub">Uma comunidade de fé fundada no Espírito Santo, no estudo da Bíblia e no amor ao próximo — há mais de 75 anos, hoje em Araraquara.</p>
 
   <div class="hero-btns">
     <a href="#sobre" class="btn-primario"><i class="fas fa-church"></i> Conheça a Igreja</a>
@@ -84,8 +86,8 @@
   <h2>TEMA DO ANO</h2>
 
   <div class="tema-img-container">
-    <img src="imagens/temaAno2025.jpg" class="img-blur" alt="Tema do Ano 2025">
-    <img src="imagens/temaAno2025.jpg" class="img-nitida" alt="Tema do Ano 2025">
+    <img src="imagens/Banner para Telão - 2048x768.png" class="img-blur" alt="Tema do Ano 2025">
+    <img src="imagens/Banner para Telão - 2048x768.png" class="img-nitida" alt="Tema do Ano 2025">
   </div>
 
   <div class="tema-linha"></div>
@@ -96,7 +98,7 @@
     but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s
     with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing
     software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-  <div class="tema-linha" style="background: linear-gradient(to right, #cc5c00, #582800, #cc5c00);"></div>
+  <div class="tema-linha"></div>
 </section>
 
 <!-- ===== INFO GERAIS ===== -->
@@ -364,22 +366,32 @@
   const carousel = document.getElementById('carousel');
   const imgs = carousel.querySelectorAll('img');
   let current = 0;
-  const visible = 2;
+
+  // Quantas imagens cabem na tela (se adapta ao tamanho do monitor)
+  function getVisible() {
+    const gap = 20;
+    const w = imgs[0].offsetWidth + gap;
+    return Math.max(1, Math.round((carousel.parentElement.offsetWidth + gap) / w));
+  }
 
   function updateCarousel() {
+    const maxIndex = Math.max(0, imgs.length - getVisible());
+    if (current > maxIndex) current = maxIndex;
     const imgWidth = imgs[0].offsetWidth + 20;
     carousel.style.transform = `translateX(-${current * imgWidth}px)`;
   }
 
   document.querySelector('.next').addEventListener('click', () => {
-    if (current < imgs.length - visible) current++;
+    const maxIndex = imgs.length - getVisible();
+    if (current < maxIndex) current++;
     else current = 0;
     updateCarousel();
   });
 
   document.querySelector('.prev').addEventListener('click', () => {
+    const maxIndex = imgs.length - getVisible();
     if (current > 0) current--;
-    else current = imgs.length - visible;
+    else current = maxIndex;
     updateCarousel();
   });
 
