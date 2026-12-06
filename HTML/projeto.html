@@ -214,116 +214,44 @@
       <h3>Avivamento Bíblico · IEAB</h3>
       <p>Uma comunidade de fé desde 1946.<br>Araraquara, SP.</p>
       <div class="social-icons">
-        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.facebook.com/share/1FP6cy92sq/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.youtube.com/@IEABLive" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.instagram.com/ieabararaquaravx?cnvx=YzM3eWRqejN4Nndu" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5516997742322" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
       </div>
     </div>
+
     <div class="footer-links">
       <div class="column">
         <h4>Páginas</h4>
         <a href="./index.html">Início</a>
         <a href="./Engaja.html">Engaja</a>
         <a href="./Maepe.html">Maepe</a>
-        <a href="./Projetos.html">Projetos</a>
       </div>
       <div class="column">
-        <h4>Projetos</h4>
-        <a href="./Projetos.html#acordes">Primeiros Acordes</a>
-        <a href="./Projetos.html#familias">100 Famílias</a>
+        <h4>Ministérios</h4>
+        <a href="engaja.html">Engaja Jovens</a>
+        <a href="maepe.html">Maepe</a>
+        <a href="projeto.html">Projetos</a>
+        <a href="repositorio.html">Conteudo</a>
       </div>
       <div class="column">
         <h4>Contato</h4>
-        <a href="#">WhatsApp</a>
-        <a href="#">Instagram</a>
-        <a href="#">YouTube</a>
-        <a href="#">Localização</a>
+        <a href="https://wa.me/5516997742322">WhatsApp</a>
+        <a href="https://www.instagram.com/ieabararaquaravx?cnvx=YzM3eWRqejN4Nndu">Instagram</a>
+        <a href="https://www.youtube.com/@IEABLive">YouTube</a>
+        <a href="https://maps.app.goo.gl/kbeW51xgers8dLPK9">Localização</a>
       </div>
     </div>
   </div>
+
   <div class="footer-bottom">
     <p>© 2025 Igreja Evangélica Avivamento Bíblico — IEAB</p>
     <span>Avivamento Bíblico</span>
   </div>
 </footer>
 
-<!-- ===== SCRIPTS ===== -->
-<script>
-  function toggleMenu() {
-    document.getElementById('navList').classList.toggle('active');
-  }
- 
-  document.querySelectorAll('.nav-list a').forEach(link => {
-    link.addEventListener('click', () => {
-      document.getElementById('navList').classList.remove('active');
-    });
-  });
- 
-  // Reveal on scroll
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
- 
-        // Anima contador e barra quando a seção fica visível
-        if (e.target.id === 'familias' || e.target.closest('#familias')) {
-          animarContador();
-          
-        }
-      }
-    });
-  }, { threshold: 0.05 });
- 
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
- 
-  // Observer específico para a seção de famílias
-  const secFamilias = document.getElementById('familias');
-  if (secFamilias) {
-    const obsF = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        animarContador();
-        
-      }
-    }, { threshold: 0.2 });
-    obsF.observe(secFamilias);
-  }
- 
-  function animarContador() {
-
-    const el = document.getElementById("contador");
-    const barra = document.getElementById("barraFill");
-    const progresso = document.querySelector(".progresso-wrap");
-
-    const familias = Number(progresso.dataset.familias);
-    const meta = Number(progresso.dataset.meta);
-
-    document.getElementById("textoProgresso").textContent = `${familias} / ${meta}`;
-    document.getElementById("textoMeta").textContent = `Meta: ${meta}`;
-
-    let atual = 0;
-
-    const duracao = 1800;
-    const passo = duracao / familias;
-
-    const timer = setInterval(() => {
-
-        atual++;
-
-        el.textContent = atual;
-
-        barra.style.width = `${(atual / meta) * 100}%`;
-
-        if (atual >= familias) {
-            clearInterval(timer);
-        }
-
-    }, passo);
-
-}
-
-  
-</script>
+<script src="../JS/projeto.js"></script>
 
 </body>
 </html>

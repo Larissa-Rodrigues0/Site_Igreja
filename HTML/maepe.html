@@ -169,10 +169,10 @@
       <h3>Avivamento Bíblico · IEAB</h3>
       <p>Uma comunidade de fé desde 1946.<br>Araraquara, SP.</p>
       <div class="social-icons">
-        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.facebook.com/share/1FP6cy92sq/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.youtube.com/@IEABLive" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.instagram.com/ieabararaquaravx?cnvx=YzM3eWRqejN4Nndu" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5516997742322" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
       </div>
     </div>
 
@@ -185,17 +185,17 @@
       </div>
       <div class="column">
         <h4>Ministérios</h4>
-        <a href="./Engaja.html">Engaja Jovens</a>
-        <a href="./Maepe.html">Maepe</a>
-        <a href="./PrimeirosAcordes.html">Primeiros Acordes</a>
-        <a href="./Projeto100Familias.html">100 Famílias</a>
+        <a href="engaja.html">Engaja Jovens</a>
+        <a href="maepe.html">Maepe</a>
+        <a href="projeto.html">Projetos</a>
+        <a href="repositorio.html">Conteudo</a>
       </div>
       <div class="column">
         <h4>Contato</h4>
-        <a href="#">WhatsApp</a>
-        <a href="#">Instagram</a>
-        <a href="#">YouTube</a>
-        <a href="#">Localização</a>
+        <a href="https://wa.me/5516997742322">WhatsApp</a>
+        <a href="https://www.instagram.com/ieabararaquaravx?cnvx=YzM3eWRqejN4Nndu">Instagram</a>
+        <a href="https://www.youtube.com/@IEABLive">YouTube</a>
+        <a href="https://maps.app.goo.gl/kbeW51xgers8dLPK9">Localização</a>
       </div>
     </div>
   </div>
@@ -207,23 +207,7 @@
 </footer>
 
 <!-- ===== SCRIPTS ===== -->
-<script>
-  function toggleMenu() {
-    document.getElementById('navList').classList.toggle('active');
-  }
-
-  document.querySelectorAll('.nav-list a').forEach(link => {
-    link.addEventListener('click', () => {
-      document.getElementById('navList').classList.remove('active');
-    });
-  });
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
+<script src="../JS/maepe.js"></script>
 
 </body>
 </html>
